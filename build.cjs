@@ -1,0 +1,6 @@
+const fs=require('fs'),read=n=>fs.readFileSync(n,'utf8')
+let js=require('esbuild').buildSync({stdin:{contents:['base','wild','maw','rider','fleet','detail','faultline','visibility','brine','debris','result','main','capture'].map(n=>read('src/'+n+'.js')).join('\n'),resolveDir:process.cwd()},bundle:true,write:false,minify:true}).outputFiles[0].text
+for(let n of ['track','fx','reset','wheels','coast','jet'])js=js.replace('__'+n.toUpperCase()+'__',fs.readFileSync('assets/'+n+'.mp3').toString('base64'))
+for(let [key,f] of Object.entries({SAND:'gravelly_sandDiffuse',SANDN:'gravelly_sandnor_gl',STONE:'rock_face_03Diffuse',STONEN:'rock_face_03nor_gl',PAVE:'asphalt_02_diff',PAVEN:'asphalt_02_nor_gl',ROAD:'road_damaged_2_diff',DRIFT:'sand_01_diff',DRIFTN:'sand_01_nor_gl',FACET:'rock_07_diff',FACETN:'rock_07_nor_gl',PAVEP:'asphalt_02_arm',SANDP:'sand_01_arm',STONER:'rock_face_03_arm',ROCKR:'rock_07_arm',WOOD:'timberDiffuse',WOODN:'timbernor_gl',WOODP:'timberarm'}))js=js.replace('__'+key+'__',fs.readFileSync('assets/'+f+'.webp').toString('base64'))
+js=js.replace('__ROCKDATA__',fs.readFileSync('assets/rock_07.bin').toString('base64'))
+fs.writeFileSync('index.html',read('src/shell.html').replace('CODE',()=>js.replaceAll('</script','<\\/script')).replace('LICENSE',()=>read('Three-LICENSE.txt')))

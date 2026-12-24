@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+*.log
+*.wav
+*.mp4
+*.h264
+*.png
+/test*.jpg
+/menu.jpg
+/win.jpg
+/fastmenu.jpg
+/speedrun.jpg
+/log.json
+/actual.json
+__pycache__/

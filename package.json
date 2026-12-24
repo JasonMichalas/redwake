@@ -1,0 +1,16 @@
+{
+  "name": "redwake",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node tools/test.cjs && node tools/speedrun.cjs",
+    "tour": "node tools/plan.cjs && python tools/mix.py && node tools/stream.cjs 3600"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0"
+  },
+  "description": "A downhill skate run over a living desert in Three.js"
+}

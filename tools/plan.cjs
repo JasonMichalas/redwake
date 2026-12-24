@@ -1,0 +1,10 @@
+﻿const {chromium}=require('playwright-core'),fs=require('fs')
+;(async()=>{let b=await chromium.launch({channel:'chrome',args:['--enable-gpu','--use-angle=d3d11']})
+try{
+let p=await b.newPage({viewport:{width:960,height:540}})
+p.on('pageerror',console.error)
+await p.goto(require('url').pathToFileURL(require('path').resolve('index.html')).href+'?sample')
+await p.evaluate(()=>window.loaded)
+let log=await p.evaluate(()=>window.take(3599))
+fs.writeFileSync('log.json',JSON.stringify(log));console.log(log.elapsed,log.fails,log.done,log.events.filter(e=>e[1]===4))
+}finally{await b.close()}})()
