@@ -7,7 +7,7 @@ Build an original Three.js longboarding game and shoot a continuous one-minute r
 
 Start the film on the skateboard. Make the first worm breach large enough to block the sun. Let the planet feel strange through motion and scale. The only other inhabitants are survey pilots and birds. Make every frame feel hot, dry and tangible. Keep mechanical sounds close to the camera and the heavy aircraft overhead. Keep the colours rooted in rust, cloth, sun-worn ivory and blue shadow.
 
-Use one continuous 60-second run. Make the Watch button play that route inside the game. Use a fixed 20 m/s forward pace in Watch mode so a viewer can follow the terrain. The time trial should be faster. Build the camera rail around the rider, give the airborne board room in frame and show the underside on the flips. There are four low passes, thirteen trick landings, five rockfalls, one trestle with an open edge and a single finish. The film should clear everything cleanly.
+Use one continuous 60-second run. Make the Watch button play that route inside the game. Use a fixed 20 m/s forward pace in Watch mode so a viewer can follow the terrain. The time trial should be faster. Build the camera rail around the rider, give the airborne board room in frame and show the underside on the flips. There are three low passes, thirteen trick landings, five rockfalls, one trestle with an open edge and a single finish. The film should clear everything cleanly.
 
 At 56.25 seconds, stop the timer on the painted line. Let the rider roll out as the camera moves into profile. Keep the rider visible to the right of a warm black timing panel. Use a small checkered motif, an angled vermilion tab for FINISH TIME, ivory italic numerals with gold hundredths, distance, tricks and a clean-run indicator. In a live ride, swap in the actual time, falls and personal best. Support a tap or Enter for another run.
 
@@ -23,7 +23,7 @@ Start in motion with a lens just above the skater's hips. Frame the rider low ag
 
 Drive the motor at 120 Hz in metres. Cruise at 27 metres per second. Ease down to 20 with the coast control. Let a sustained racing tuck build to 36 m/s. Maintain consistent trick timing at all three speeds. Smooth acceleration independently from lateral response. Steering is continuous. Give the player precise control with short taps and let a held key carry them past the edge. Damp lateral velocity as soon as the player releases the key. Use a short input buffer before landing. Avoid sudden heading resets. Let the skater ride the curves of the road automatically while leaving line choice to the player.
 
-Use a 1,125 m course. Introduce staggered rockfalls at 115 m and 236 m. Set up an ollie 13 m before contact, or 17 m in a tuck. Teach clearance through the silhouette of the hazard. At roughly 300 m, bring asphalt and hide into tangency so the player can roll directly onto the creature. Raise the course about 46 m above the basin before the descent. Bring the rider onto the highway again by 667 m. A rusted trestle crosses an eroded ravine. Its right railing has torn away. In live play, let the rider fall past the lip or collide with a rock. Shatter the rider into 292 warm, armor-colored cubes and rewind to a safe point in front of the hazard within two seconds. Count the fall and keep the clock running. For the film, clear all obstacles on the first attempt. Land the last trick before crossing the checkers.
+Use a 1,125 m course. Introduce staggered rockfalls at 115 m and 236 m. Set up an ollie 13 m before contact, or 17 m in a tuck. Teach clearance through the silhouette of the hazard. At roughly 300 m, bring the open jaws over the road. Swallow the rider and let the wheels skim the fluid. Launch the rider back onto the hide near the top of the ridge. Raise the course about 46 m above the basin before the descent. Bring the rider onto the highway again by 667 m. A rusted trestle crosses an eroded ravine. Its right railing has torn away. In live play, let the rider fall past the lip or collide with a rock. Shatter the rider into 292 warm, armor-colored cubes and rewind to a safe point in front of the hazard within two seconds. Count the fall and keep the clock running. For the film, clear all obstacles on the first attempt. Land the last trick before crossing the checkers.
 
 ### Body mechanics and equipment
 
@@ -32,6 +32,18 @@ Treat the rider as an athlete with mass. Plant front and rear feet over differen
 Make the athlete a self-sufficient desert courier. Give them a layered canvas coat with bunching at the elbows, narrow wrist bindings, dark cargo trousers, knee folds, a salt-stained head wrap and amber goggles. Add a worn leather bag with webbing, a rolled canvas flap, brass buckles and stitched tabs. The strongest red belongs to two torn cotton scarf tails streaming from the neck. Model as continuously bending mesh strips. Anchor them to the moving collar. Send folds tipward in the relative wind. Keep the tails separated during turns and preserve their silhouette against the cliffs.
 
 Model the deck as three curved laminations. Round the ends and curl the tips. Give it a scuffed ochre underside, charcoal grip, protruding bolts, metal axles, warm ivory wheels and visible bearings. Rotate the wheels continuously. The feet stay planted on the deck in a carve and separate from it for deliberate tricks. Keep soft occlusion directly below the wheels and project an accurate shadow sideways through hard sunlight.
+
+### The swallow
+
+At 9 seconds the horizon is clear. Aim high enough to see the line of the canyon. Bring the creature up from behind the rocks. Arch the spine through the sky and turn the jaws to face the camera. Let the forward lunge close the remaining gap. At about 15 seconds, the player should see the last road markings, the mouth opening around the rider, then the underside of individual teeth passing overhead. Keep the red scarf visible throughout the transition.
+
+Build a 138 m muscular passage beneath the armor. Drive vertex displacement with traveling sine waves, asymmetrical annular folds and seeded procedural noise. Give the folds shallow capillaries, darker valleys, roughness variation and wet glints. Use a warm grazing key with green bounce from below. Add thin hanging strands, globules, bundles of small cilia, clusters of translucent glands and small droplets. Use a dark maroon to separate wet surfaces from dry desert hide. Avoid uniform full-screen glare.
+
+Use a separate planar reflection camera for the deep green water. Advect two normal maps at different scales and distort the reflected skater, deck and walls with the moving normals. Blend the reflected colours with depth tint using a Fresnel term. Break up underwater light with caustics. Raise two narrow crests at the leading edges of the board. Give the tail a split white wake, curling sheets of foam, and spray falling in short arcs with momentum. Change the wake with leaning. Cut the spray as the board lifts clear, then bring it back on touchdown.
+
+Let the light pick out the cans in a half-submerged drinks machine, a wrecked Kestrel survey craft and an exit sign pointing up. Scatter six lost boards with distinct paint, axles and wheels among the eddies. Let the rider stay in control. At the end, stretch the last muscle ring open. Burst out at 22 seconds with green spray. Orbit the airborne rider until the closed mouth is visible behind them. Ease back into the chase on the ribbed back.
+
+Duck the soundtrack inside, keeping the beat intact. Follow the inhale with a low gulp, a close swishing wake, bubbling and a sharp splash as the rider launches. Let the board settle before bringing back dry wheel noise. Recheck both joins and the entire sequence at 400p and 720p.
 
 ### The living bridge
 
@@ -106,7 +118,7 @@ In the playable build keep the animated jaw, individual scarf strips, forearms, 
 
 ## Amber lighting pass for Salt Pass
 
-Treat the late sun as the connecting element between the road, animal, aircraft and salt pool. The strongest frame should show the red scarf crossing warm dust in front of an enormous jaw. The second visual surprise is the cool colour under the trestle. Keep both moments reachable in ordinary play. Hold the same sun angle across them.
+Treat the late sun as the connecting element between the road, animal, aircraft and salt pool. The strongest frame should show the red scarf crossing warm dust in front of an enormous jaw. Bring back the cool colour under the trestle. Keep both moments reachable in ordinary play. Hold the same sun angle across them.
 
 ### Procedural noise and surface scale
 

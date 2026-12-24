@@ -6,7 +6,7 @@ Open **index.html** or the offline **Play.html** in a WebGL 2 browser with hardw
 
 The board rolls forward automatically. Carve between the shoulders of the road, clear the five rockfalls and stay near the centre of the animal's back. You can tuck for extra speed. Use the extra width on the outside of the turns to set up a landing.
 
-The course starts on asphalt, climbs over an armored sandworm and returns to a timber trestle. The right-hand railing is broken halfway along the crossing. Stay on the deck. Leaving the rideable line or hitting a rock costs you a fall, a burst of blocks and a short rewind. Keep your time low and cross the checkered line at 1,125 course metres. The browser stores your best time locally when available. The overhead worms, birds and spacecraft are scenery. The survey fleet makes four low passes. Listen for the engines as you approach the first arch.
+The course starts on asphalt. The worm dives at the rider near the 300 m mark. Steer between the swallowed objects and use the same jump and trick inputs on the green water. You launch automatically and land on the spine. The ridge leads back to asphalt and a timber trestle. The right-hand railing is broken halfway along the crossing. Stay on the deck. Leaving the rideable line or hitting a rock costs you a fall, a burst of blocks and a short rewind. Keep your time low and cross the checkered line at 1,125 course metres. The browser stores your best time locally when available. The overhead worms, birds and spacecraft are scenery. The survey fleet makes three low passes. Listen for the engines as you approach the first arch.
 
 | Control | Action |
 | --- | --- |
@@ -30,6 +30,8 @@ Watch mode is a continuous 60-second run with scripted steering. The camera move
 
 
 
+The camera follows the rider for about seven seconds inside the worm in Watch mode. Tucking in a timed run makes this passage shorter. Water uses a mirrored render pass, a rippling surface, foam sheets and spray particles. It simulates the look of a wake. Steering still follows the course coordinates. The wreck, vending machine and lost boards are scenery. The stomach and jaw are animated geometry. The game places the expulsion jump at a fixed point in the route.
+
 The rider uses procedural joint animation, foot targets and two-bone inverse kinematics. The sandworm overhead deforms along a ballistic arc. The long ridged back you skate on is a fixed part of the course. The canyon uses stylized realtime lighting and haze. The game shares the rider, board, worm, rock scans, close terrain, materials and lighting with the film. The capture uses a 4,096 px sun map. Integrated and touch devices use a 2,048 px shadow map and lighter tessellation for gravel, vegetation and the creature while keeping the main display resolution and material textures intact. The game uses fewer triangles on distant cliffs and at the far edges of the terrain, batches gear by joint and skips off-screen geometry. These changes do not affect steering, timing or the line you can skate. Live resolution follows the display up to 3,840 px on the long edge. Actual performance depends on your hardware.
 
 ### Amber lighting
@@ -44,7 +46,7 @@ For optional native capture, start in a clean checkout. Install Python with NumP
 
 ### Credits
 
-Original rider, terrain, worm and course built for REDWAKE. The offline bundler, shape helpers, capture workflow, cube effect, Kestrel spacecraft geometry and recorded skate and jet sounds adapt work from the local SKYRAIL project. The instrumental score was generated with Sound. The terrain uses [Poly Haven's CC0 assets](https://polyhaven.com/license).
+Original rider, terrain, worm and course built for REDWAKE. The offline bundler, shape helpers, capture workflow, cube effect, Kestrel spacecraft geometry and recorded skate and jet sounds adapt work from the local SKYRAIL project. The instrumental score and the gulp, water and ejection effects were generated with Sound. The terrain uses [Poly Haven's CC0 assets](https://polyhaven.com/license).
 
 - [Asphalt 02](https://polyhaven.com/a/asphalt_02) and [Road Damaged 2](https://polyhaven.com/a/road_damaged_2) provide road aggregate, normal detail and weathering variation.
 - [Sand 01](https://polyhaven.com/a/sand_01) and [Gravelly Sand](https://polyhaven.com/a/gravelly_sand) provide dune and surface detail.

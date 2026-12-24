@@ -4,9 +4,9 @@
 
 [![A skater racing under a breaching sandworm in Salt Pass](cover.jpg)](https://jasonmichalas.github.io/redwake/)
 
-The road disappears after 300 metres. The only way across the canyon is on the back of a giant sandworm.
+Around 300 metres in, the road disappears into a sandworm. Carve through the green water, pass the other skateboards it swallowed and catch the launch back into the sun.
 
-Choose **Ride** to race the pass. Dodge five rockfalls, go over the spine and keep the board on the broken trestle. Miss a jump and the skater bursts into 292 pieces. You get a second chance, but the clock keeps running. Choose **Watch** for a one-minute tour in the game.
+Choose **Ride** to race the pass. Dodge five rockfalls, skim the water, ride the spine and keep the board on the broken trestle. Miss a jump and the skater bursts into 292 pieces. You get a second chance, but the clock keeps running. Choose **Watch** for a one-minute tour in the game.
 
 ## Ride
 

@@ -1,5 +1,6 @@
 const ui=document.querySelector('section'),message=document.querySelector('#message'),pauseKey=document.querySelector('#pause')
 const music=new Audio('data:audio/mpeg;base64,__TRACK__'),wheels=new Audio('data:audio/mpeg;base64,__WHEELS__'),fx=new Audio('data:audio/mpeg;base64,__FX__')
+const stomachFx=new Audio('data:audio/mpeg;base64,__SWALLOW__')
 const thrusters=new Audio('data:audio/mpeg;base64,__JET__')
 const coast=new Audio('data:audio/mpeg;base64,__COAST__')
 music.volume=.67;music.loop=true;coast.volume=.16;coast.loop=true
@@ -9,13 +10,18 @@ try{record=Number(localStorage.getItem('redwake-salt-pass-v2')||999)}catch{}
 const trickClock=()=>auto?t:elapsed*1.26
 const state=()=>({t,d,x,v,h,elapsed,events,fails,dead,done,tricks,speed});window.state=state
 function reset(){
+ stomachFx.pause();stomachFx.currentTime=0;music.volume=.67
  after=t=d=x=v=h=dead=fails=j=load=speed=lean=zoom=recover=fast=elapsed=tricks=mode=0;if(auto){x=-.32;v=2.8}jumpTime=-5;events=[];last=-1;queue=null;paused=done=false;faceAngle=yaw(0)
  ui.hidden=true;message.hidden=true;pauseKey.hidden=video||!start;buttons.clear();finger=null
 }
 function sound(k){
  events.push([elapsed,k,x])
+ if(k===6){
+ if(!video&&start){stomachFx.currentTime=0;stomachFx.volume=.94;stomachFx.muted=muted;stomachFx.play().catch(()=>{})}
+ return
+ }
  if(!video&&!muted&&start){let a=(k===4?thrusters:k===5?rebootFx:k===0?wheels:fx).cloneNode()
- a.volume=k===4?.72:k===1?.39:.61;a.currentTime=k===1?5.5:k===0?.27:0;a.loop=false
+ a.volume=(k===4?.72:k===1?.39:.61)*(1.-.54*pulse(t,14.88,23.4,.31));a.currentTime=k===1?5.5:k===0?.27:0;a.loop=false
  playing.add(a);a.play().catch(()=>{});setTimeout(()=>{a.pause();playing.delete(a)},k===4?3900:k===5?1460:k===0?480:660)}
 }
 function pop(kind){
@@ -53,7 +59,8 @@ function step(dt){
  let hold=buttons.has('KeyS')||buttons.has('ArrowDown')||buttons.has('ShiftLeft')
  speed+=((auto?0:hold?1:buttons.has('KeyB')?-7/9:0)-speed)*(1-exp(-4.3*dt))
  let pace=auto?20:27+speed*9;t+=pace*dt/20;d=t*20
- for(let pass of sorties){let cue=pass-.67;if(t>=cue&&t-pace*dt/20<cue)sound(4)}
+ if(t>=14&&t-pace*dt/20<14)sound(6)
+ for(let pass of sorties){if(pass===17.95)continue;let cue=pass-.67;if(t>=cue&&t-pace*dt/20<cue)sound(4)}
  if(auto){
  let arc=1.27*sin(1.71*t)+.64*sin(t*.891-.6)+.16*sin(t*3.8+.24)
  let next=arc
@@ -134,8 +141,15 @@ function draw(){
  }
  cam.lookAt(look);cam.rotateZ(.022*lean+.011*sin(1.6*t))
  positionWorld(D,pos.x,cy);windWake(t,D);sandWake(D,t);subtle(t+u,D,heading,pitch,pos);monster(t+u);escort(t+u);kites(D,t);blow(t+u,D);breakView(pos)
- if(!video){coast.volume=muted||dead?0:exp(-1.3*after)*.204*(1-.95*cl(h/.24));coast.playbackRate=auto?1.01:1.15+speed*.21;coast.preservesPitch=false}
- brineUpdate(t,D);clipSectors()
+ if(!video){
+   music.volume=.67*(1-.5*pulse(t,14.57,22.58,.65))
+   if(start&&!paused&&t>=14&&t<24&&!dead){
+     stomachFx.playbackRate=auto?1:(27+speed*9)/20
+     if(Math.abs(stomachFx.currentTime-(t-14))>.16)stomachFx.currentTime=t-14
+     if(stomachFx.paused)stomachFx.play().catch(()=>{})
+   }else if(!stomachFx.paused)stomachFx.pause()
+   coast.volume=muted||dead?0:(1.-.98*pulse(t,14.88,23.87,.31))*exp(-1.3*after)*.204*(1-.95*cl(h/.24));coast.playbackRate=auto?1.01:1.15+speed*.21;coast.preservesPitch=false}
+ brineUpdate(t,D);insideRide(D,t+u,X,pitch,heading);clipSectors()
  showResult();renderer.render(scene,cam)
 }
 let last=-1,finger=null
@@ -144,10 +158,10 @@ if(video)window.take=i=>{frame(i);draw();return state()};window.ready=true
 function launch(demo=false){auto=demo;start=true;cam.fov=innerWidth<innerHeight?82:59;cam.updateProjectionMatrix();reset();music.loop=!demo;for(let z of [coast,music]){z.currentTime=0;z.muted=muted;z.play().catch(()=>{})}}
 function action(k){
  if(k==='KeyC'){wide=!wide;return}
- if(k==='KeyM'){music.muted=coast.muted=muted=!muted;for(let a of playing)a.muted=muted;return}
+ if(k==='KeyM'){stomachFx.muted=music.muted=coast.muted=muted=!muted;for(let a of playing)a.muted=muted;return}
  if(k==='KeyT'||k==='KeyR'||k==='Enter'||!start){launch(k==='KeyT');return}
  if(done)return
- if(k==='KeyP'){paused=!paused;pauseKey.hidden=paused;for(let a of [music,coast])paused?a.pause():a.play().catch(()=>{})
+ if(k==='KeyP'){paused=!paused;pauseKey.hidden=paused;if(paused)stomachFx.pause();else if(t>14&&t<24)stomachFx.play().catch(()=>{});for(let a of [music,coast])paused?a.pause():a.play().catch(()=>{})
  message.hidden=!paused;message.innerHTML='<small>REDWAKE　/　'+floor(d)+' M</small><h2>PAUSED</h2>P OR TAP TO RESUME';buttons.clear();return}
  if(auto||paused||dead)return
  buttons.add(k)
@@ -168,6 +182,8 @@ window.loaded=Promise.all(assets).then(()=>{
    combineTailoring()
  }
  if(video){world.updateMatrixWorld(true);optimisePass();combineTailoring();return true}
+ // Issue shader compilation before the first approach so it can finish during the opening.
+ belly.visible=true;renderer.compile(belly,cam,scene);belly.visible=false
  draw();ui.hidden=false;document.querySelector("#load").remove()
  onkeyup=e=>buttons.delete(e.code)
  onkeydown=e=>{if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&/^(Key[BXSADZWPCTR]|KeyM|Arrow(Left|Right|Up|Down)|Space|Enter|ShiftLeft)$/.test(e.code)){e.preventDefault();action(e.code)}}
